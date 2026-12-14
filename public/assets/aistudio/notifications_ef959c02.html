@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications - Deepika Sharma ERP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: linear-gradient(135deg, #090d16 0%, #0f172a 50%, #1e1b4b 100%); }
+        .glass-card { background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.05); }
+    </style>
+</head>
+<body class="text-slate-200 h-screen w-screen overflow-hidden p-3 md:p-4 flex flex-col gap-3 box-border relative">
+
+    <div class="absolute top-0 right-1/4 w-80 h-80 bg-amber-500/5 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 left-10 w-80 h-80 bg-indigo-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+    <!-- HEADER WITH LOGO -->
+    <header class="glass-card px-4 py-2 rounded-2xl flex justify-between items-center shadow-lg shrink-0 z-10">
+        <div class="flex items-center gap-3">
+            <div class="h-12 w-12 rounded-xl bg-[#141210] flex items-center justify-center p-0.5 shadow-md border border-amber-500/30 shrink-0 overflow-hidden">
+                <img src="./logo.png" alt="Logo" class="h-full w-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="hidden h-full w-full items-center justify-center bg-amber-500/10 text-amber-400 font-bold text-sm">DS</div>
+            </div>
+            <div>
+                <h1 class="text-base font-bold text-white tracking-tight bg-gradient-to-r from-amber-400 to-orange-400 bg-clip-text text-transparent leading-none">Deepika Sharma</h1>
+                <p class="text-[9px] text-slate-400 uppercase tracking-widest font-semibold opacity-70 mt-1">Makeup Studio & Academy</p>
+            </div>
+        </div>
+        <a href="dashboard.html" class="px-3 py-1.5 bg-slate-800/80 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-lg transition border border-slate-700/60 shadow-sm"><i class="fa-solid fa-house mr-1.5"></i>Dashboard</a>
+    </header>
+
+    <!-- NOTIFICATIONS INTERFACE -->
+    <main class="flex-1 flex flex-col gap-3 min-h-0 z-10">
+        <!-- Stats Cards -->
+        <div class="grid grid-cols-3 gap-3 shrink-0">
+            <div class="glass-card p-4 rounded-xl border-l-4 border-l-rose-500/50">
+                <p class="text-[10px] uppercase font-bold text-slate-400">Pending</p>
+                <div id="pendingCount" class="text-2xl font-bold text-white mt-1">0</div>
+            </div>
+            <div class="glass-card p-4 rounded-xl border-l-4 border-l-amber-500/50">
+                <p class="text-[10px] uppercase font-bold text-slate-400">Follow Ups</p>
+                <div id="followCount" class="text-2xl font-bold text-white mt-1">0</div>
+            </div>
+            <div class="glass-card p-4 rounded-xl border-l-4 border-l-emerald-500/50">
+                <p class="text-[10px] uppercase font-bold text-slate-400">Repeats</p>
+                <div id="repeatCount" class="text-2xl font-bold text-white mt-1">0</div>
+            </div>
+        </div>
+
+        <!-- Notifications List -->
+        <div id="notifyList" class="flex-1 glass-card p-4 rounded-xl overflow-y-auto space-y-2 border border-slate-800">
+            <!-- Data will be populated here -->
+            <div class="flex items-center justify-center h-full text-slate-500 text-xs italic">
+                No active notifications.
+            </div>
+        </div>
+    </main>
+
+    <script src="js/notifications.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bookings - Deepika Sharma Studio</title>
+    <style>
+        body { background: #050a14; color: #fff; font-family: sans-serif; padding: 20px; }
+        .header-container { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+        .logo-box { display: flex; align-items: center; gap: 15px; }
+        .logo { width: 100px; }
+        .back-btn { background: #1e293b; color: #fff; text-decoration: none; padding: 10px 20px; border-radius: 8px; font-weight: bold; border: 1px solid #FFD700; }
+        .back-btn:hover { background: #FFD700; color: #000; }
+        .card { background: #0b1120; border: 1px solid #1e293b; padding: 20px; border-radius: 16px; margin-bottom: 20px; }
+        .form-box { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+        input, select { background: #050a14; border: 1px solid #1e293b; color: #fff; padding: 8px; border-radius: 6px; }
+        button { background: #FFD700; color: #000; font-weight: bold; border: none; padding: 10px; border-radius: 8px; cursor: pointer; }
+        table { width: 100%; border-collapse: collapse; background: #0b1120; font-size: 11px; }
+        th { background: #FFD700; color: #000; padding: 8px; }
+        td { padding: 5px; border-bottom: 1px solid #1e293b; text-align: center; }
+        tbody input { width: 70px; background: #0b1120; border: 1px solid #FFD700; color: #fff; }
+    </style>
+</head>
+<body>
+    <div class="header-container">
+        <div class="logo-box">
+            <img src="logo.png" alt="Logo" class="logo">
+            <h1>Deepika Sharma Makeup Studio</h1>
+        </div>
+        <a href="dashboard.html" class="back-btn">← Back to Dashboard</a>
+    </div>
+
+    <div class="card">
+        <div class="form-box">
+            <input type="text" id="bookingId" placeholder="ID" readonly>
+            <input type="text" id="client" placeholder="Client">
+            <input type="number" id="mobile" placeholder="Mobile">
+            <input type="date" id="eventDate">
+            <input type="text" id="package" placeholder="Package" onblur="generateAutoId()">
+            <input type="number" id="amount" placeholder="Total">
+            <input type="number" id="advance" placeholder="Advance">
+            <input type="date" id="advDate">
+            <button onclick="saveBooking()">SAVE BOOKING</button>
+        </div>
+    </div>
+    
+    <div class="card">
+        <table>
+            <thead><tr>
+                <th>ID</th><th>Client</th><th>Mobile</th><th>Event</th><th>Pkg</th><th>Total</th><th>Adv</th><th>Adv Dt</th>
+                <th>S1 Dt</th><th>S1 Svc</th><th>Paid1</th><th>S2 Dt</th><th>S2 Svc</th><th>Paid2</th><th>S3 Dt</th><th>S3 Svc</th><th>Paid3</th><th>Pending</th><th>Status</th><th>Action</th>
+            </tr></thead>
+            <tbody id="rows"></tbody>
+        </table>
+    </div>
+    <script src="js/config.js"></script>
+    <script src="js/booking.js"></script>
+</body>
+</html>

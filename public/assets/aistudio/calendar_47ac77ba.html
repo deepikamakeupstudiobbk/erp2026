@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deepika Studio ERP - Booking Calendar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+        }
+    </style>
+</head>
+<body class="text-slate-200 min-h-screen p-4 md:p-8">
+
+    <div class="max-w-6xl mx-auto space-y-6">
+        
+        <header class="bg-slate-900/40 backdrop-blur-xl border border-slate-800 p-5 rounded-2xl flex justify-between items-center shadow-xl">
+            <div class="flex items-center gap-3">
+                <div class="h-10 w-10 bg-gradient-to-tr from-amber-400 to-orange-500 rounded-xl flex items-center justify-center text-slate-950 font-bold text-xl shadow-lg">
+                    <i class="fa-solid fa-calendar text-sm"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl md:text-2xl font-bold text-white tracking-tight">Booking Calendar</h1>
+                    <p class="text-xs text-slate-400">Appointments &bull; Schedule &bull; Customer Flow</p>
+                </div>
+            </div>
+            <a href="dashboard.html" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs md:text-sm font-semibold rounded-xl border border-slate-700 transition duration-200 flex items-center gap-2">
+                <i class="fa-solid fa-arrow-left"></i> Dashboard
+            </a>
+        </header>
+
+        <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-slate-900/40 backdrop-blur-md border border-slate-800 p-5 rounded-2xl shadow-lg flex items-center justify-between relative overflow-hidden group hover:border-slate-700 transition">
+                <div>
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Today's Bookings</h3>
+                    <div id="todayCount" class="text-3xl font-bold text-white tracking-tight">0</div>
+                </div>
+                <div class="text-slate-800/40 text-4xl"><i class="fa-solid fa-calendar-day"></i></div>
+            </div>
+
+            <div class="bg-slate-900/40 backdrop-blur-md border border-slate-800 p-5 rounded-2xl shadow-lg flex items-center justify-between relative overflow-hidden group hover:border-slate-700 transition">
+                <div>
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Upcoming Slots</h3>
+                    <div id="upcoming" class="text-3xl font-bold text-amber-400 tracking-tight">0</div>
+                </div>
+                <div class="text-slate-800/40 text-4xl"><i class="fa-solid fa-calendar-days"></i></div>
+            </div>
+
+            <div class="bg-slate-900/40 backdrop-blur-md border border-slate-800 p-5 rounded-2xl shadow-lg flex items-center justify-between relative overflow-hidden group hover:border-slate-700 transition">
+                <div>
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Completed Sessions</h3>
+                    <div id="completed" class="text-3xl font-bold text-emerald-400 tracking-tight">0</div>
+                </div>
+                <div class="text-slate-800/40 text-4xl"><i class="fa-solid fa-calendar-check"></i></div>
+            </div>
+        </section>
+
+        <section class="bg-slate-900/40 backdrop-blur-md border border-slate-800 p-6 rounded-2xl shadow-lg">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4 px-1 flex items-center gap-2">
+                <i class="fa-solid fa-clock-cell text-amber-400"></i> Book / Schedule New Slot
+            </h2>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1 px-1">Appointment Date</label>
+                    <input type="date" id="bDate" class="w-full px-3 py-2.5 bg-slate-950/40 border border-slate-800 text-slate-200 text-sm rounded-xl focus:outline-none focus:border-amber-500/40 font-medium transition">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1 px-1">Slot Time</label>
+                    <input type="time" id="bTime" class="w-full px-3 py-2.5 bg-slate-950/40 border border-slate-800 text-slate-200 text-sm rounded-xl focus:outline-none focus:border-amber-500/40 font-medium transition">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1 px-1">Customer Name</label>
+                    <input type="text" id="bCustomer" placeholder="Customer Name" class="w-full px-3 py-2.5 bg-slate-950/40 border border-slate-800 text-slate-200 placeholder-slate-600 text-sm rounded-xl focus:outline-none focus:border-amber-500/40 font-medium transition">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1 px-1">Mobile Number</label>
+                    <input type="number" id="bMobile" placeholder="Mobile Number" class="w-full px-3 py-2.5 bg-slate-950/40 border border-slate-800 text-slate-200 placeholder-slate-600 text-sm rounded-xl focus:outline-none focus:border-amber-500/40 font-medium transition">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1 px-1">Required Service</label>
+                    <input type="text" id="bService" placeholder="Service" class="w-full px-3 py-2.5 bg-slate-950/40 border border-slate-800 text-slate-200 placeholder-slate-600 text-sm rounded-xl focus:outline-none focus:border-amber-500/40 font-medium transition">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1 px-1">Assigned Staff / Artist</label>
+                    <input type="text" id="bStaff" placeholder="Staff" class="w-full px-3 py-2.5 bg-slate-950/40 border border-slate-800 text-slate-200 placeholder-slate-600 text-sm rounded-xl focus:outline-none focus:border-amber-500/40 font-medium transition">
+                </div>
+                
+                <div class="sm:col-span-2 md:col-span-3 pt-2 flex justify-end">
+                    <button onclick="saveBooking()" class="w-full sm:w-auto px-6 py-2.5 bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-500 hover:to-orange-600 text-slate-950 font-bold text-sm rounded-xl transition duration-200 shadow-lg shadow-amber-500/10 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-calendar-plus text-base"></i> Reserve Appointment Slot
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <main class="bg-slate-900/40 backdrop-blur-md border border-slate-800 rounded-2xl p-6 shadow-lg">
+            <div class="border-b border-slate-800/80 pb-3 mb-4 flex items-center justify-between">
+                <h3 class="text-sm font-bold uppercase tracking-wider text-slate-400"><i class="fa-solid fa-timeline text-indigo-400 mr-2"></i>Active Schedule Stream</h3>
+            </div>
+            
+            <div id="bookingList" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="col-span-full text-center py-10 border border-dashed border-slate-800 rounded-xl bg-slate-950/20 text-slate-500 text-xs">
+                    No active appointment cards mapped for selected period timeline view.
+                </div>
+            </div>
+        </main>
+
+    </div>
+
+    <script src="js/calendar.js"></script>
+</body>
+</html>

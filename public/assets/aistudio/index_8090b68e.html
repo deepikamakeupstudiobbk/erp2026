@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deepika Studio ERP - Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%); }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 relative overflow-hidden">
+
+    <div class="absolute top-1/4 left-1/4 w-72 h-72 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="w-full max-w-md bg-slate-900/40 backdrop-blur-xl border border-slate-800 p-8 md:p-10 rounded-3xl shadow-2xl relative z-10 transition duration-300 hover:border-slate-700/80">
+        
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center justify-center h-20 w-20 bg-[#141210] rounded-2xl p-1 shadow-xl shadow-amber-500/10 border border-amber-500/20 mb-4 overflow-hidden">
+                <img src="./logo.png" alt="Logo" class="h-full w-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="hidden h-full w-full items-center justify-center bg-amber-500/10 text-amber-400 font-bold text-2xl">DS</div>
+            </div>
+            
+            <h1 class="text-2xl md:text-3xl font-bold tracking-tight bg-gradient-to-r from-amber-400 via-orange-400 to-rose-400 bg-clip-text text-transparent">
+                Deepika Studio ERP
+            </h1>
+            <p class="text-xs text-slate-400 mt-2 uppercase tracking-widest font-semibold">
+                Studio Management System
+            </p>
+        </div>
+
+        <div class="space-y-5">
+            <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2 px-1">Select System Role</label>
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-500 pointer-events-none">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </span>
+                    <select id="role" class="w-full pl-10 pr-10 py-3 bg-slate-950/40 border border-slate-800 text-slate-200 text-sm rounded-xl focus:outline-none focus:border-amber-500/50 appearance-none cursor-pointer font-medium transition duration-200">
+                        <option value="Admin" class="bg-slate-900 text-slate-200">Admin</option>
+                        <option value="Employee" class="bg-slate-900 text-slate-200">Employee</option>
+                    </select>
+                    <span class="absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-500 pointer-events-none">
+                        <i class="fa-solid fa-chevron-down text-xs"></i>
+                    </span>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2 px-1">Username / Email</label>
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-500 pointer-events-none">
+                        <i class="fa-solid fa-user"></i>
+                    </span>
+                    <input type="text" id="email" placeholder="Enter your username" class="w-full pl-10 pr-4 py-3 bg-slate-950/40 border border-slate-800 text-slate-200 placeholder-slate-600 text-sm rounded-xl focus:outline-none focus:border-amber-500/50 font-medium transition duration-200">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2 px-1">Password</label>
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-500 pointer-events-none">
+                        <i class="fa-solid fa-lock"></i>
+                    </span>
+                    <input type="password" id="password" placeholder="••••••••" class="w-full pl-10 pr-4 py-3 bg-slate-950/40 border border-slate-800 text-slate-200 placeholder-slate-600 text-sm rounded-xl focus:outline-none focus:border-amber-500/50 font-medium transition duration-200">
+                </div>
+            </div>
+
+            <button onclick="login()" class="w-full py-3.5 bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-bold text-sm rounded-xl shadow-lg shadow-amber-500/20 hover:from-amber-400 hover:to-orange-400 transition duration-200">
+                Sign In to System
+            </button>
+        </div>
+    </div>
+    
+    <script>
+        function login() {
+            let role = document.getElementById("role").value;
+            let user = document.getElementById("email").value.trim();
+            let pass = document.getElementById("password").value.trim();
+
+            // LocalStorage se dynamically updated credentials lena (Agar pehle save nahi kiya toh default 'admin' aur 'staff' rahenge)
+            let savedAdminUser = localStorage.getItem("adminUser") || "admin";
+            let savedAdminPass = localStorage.getItem("adminPass") || "admin123";
+            
+            let savedEmpUser = localStorage.getItem("empUser") || "staff";
+            let savedEmpPass = localStorage.getItem("empPass") || "staff123";
+
+            // Validation & Redirection
+            if (role === "Admin" && user === savedAdminUser && pass === savedAdminPass) {
+                localStorage.setItem("userRole", "Admin");
+                window.location.href = "dashboard.html";
+            } 
+            else if (role === "Employee" && user === savedEmpUser && pass === savedEmpPass) {
+                localStorage.setItem("userRole", "Employee");
+                window.location.href = "employee-panel.html"; 
+            } 
+            else {
+                alert("Invalid Username or Password!");
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Panel - Deepika Studio ERP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: linear-gradient(135deg, #090d16 0%, #0f172a 50%, #1e1b4b 100%); }
+        .glass-card { background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.05); }
+    </style>
+</head>
+<body class="text-slate-200 h-screen w-screen overflow-hidden p-3 md:p-4 flex flex-col gap-3 box-border relative">
+
+    <div class="absolute top-0 right-1/4 w-80 h-80 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 left-10 w-80 h-80 bg-indigo-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+    <!-- HEADER -->
+    <header class="glass-card px-4 py-2 rounded-2xl flex justify-between items-center shadow-lg shrink-0 z-10">
+        <div class="flex items-center gap-3">
+            <div class="h-12 w-12 rounded-xl bg-[#141210] flex items-center justify-center p-0.5 shadow-md border border-emerald-500/30 shrink-0 overflow-hidden">
+                <img src="./logo.png" alt="Logo" class="h-full w-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="hidden h-full w-full items-center justify-center bg-emerald-500/10 text-emerald-400 font-bold text-sm">DS</div>
+            </div>
+            <div>
+                <h1 class="text-base font-bold text-white tracking-tight bg-gradient-to-r from-emerald-400 to-teal-400 bg-clip-text text-transparent leading-none">Employee Portal</h1>
+                <p class="text-[9px] text-slate-400 uppercase tracking-widest font-semibold opacity-70 mt-1">Staff Access Panel</p>
+            </div>
+        </div>
+        <button onclick="logout()" class="px-3 py-1.5 bg-rose-950/60 hover:bg-rose-900/80 text-rose-300 text-xs font-semibold rounded-lg transition border border-rose-800/60 shadow-sm">
+            <i class="fa-solid fa-right-from-bracket mr-1.5"></i>Logout
+        </button>
+    </header>
+
+    <!-- MAIN INTERFACE -->
+    <main class="w-full flex-1 min-h-0 z-10 grid grid-cols-1 md:grid-cols-2 gap-3">
+        
+        <!-- BOOKING / EXPENSE ENTRY -->
+        <div class="glass-card p-4 rounded-xl flex flex-col justify-between shadow-md">
+            <div class="space-y-3">
+                <div class="border-b border-slate-800/60 pb-2 flex justify-between items-center">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-2">
+                        <i class="fa-solid fa-calendar-check"></i> New Booking / Work Entry
+                    </h3>
+                </div>
+                <div class="space-y-2 text-xs">
+                    <input id="clientName" placeholder="Client Name" class="w-full bg-slate-900/60 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-emerald-500">
+                    <input id="serviceName" placeholder="Service Type (e.g. Bridal Makeup)" class="w-full bg-slate-900/60 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-emerald-500">
+                    <input id="amount" type="number" placeholder="Amount Received" class="w-full bg-slate-900/60 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-emerald-500">
+                </div>
+                <p class="text-[10px] text-slate-500 leading-relaxed">Staff restricted accounts can perform booking alterations and expense tracking entries here.</p>
+            </div>
+            <button onclick="saveBooking()" class="w-full py-2 bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-bold text-xs rounded-lg transition shadow-md hover:from-emerald-400 hover:to-teal-400 mt-auto">
+                Submit Entry
+            </button>
+        </div>
+
+        <!-- RECENT ENTRIES LIST -->
+        <div class="glass-card p-4 rounded-xl flex flex-col shadow-md overflow-hidden">
+            <div class="border-b border-slate-800/60 pb-2 flex justify-between items-center shrink-0 mb-3">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-teal-400 flex items-center gap-2">
+                    <i class="fa-solid fa-list-check"></i> Recent Work Entries
+                </h3>
+            </div>
+            <div class="flex-1 overflow-y-auto space-y-2 pr-1 text-xs text-slate-400" id="entryList">
+                <p class="text-center py-6 text-slate-500">No entries recorded yet.</p>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        function saveBooking() {
+            let client = document.getElementById("clientName").value;
+            let service = document.getElementById("serviceName").value;
+            let amount = document.getElementById("amount").value;
+
+            if(!client || !service || !amount) {
+                alert("Please fill all details!");
+                return;
+            }
+
+            let list = document.getElementById("entryList");
+            if(list.innerText.includes("No entries")) {
+                list.innerHTML = "";
+            }
+
+            let item = document.createElement("div");
+            item.className = "bg-slate-900/60 border border-slate-800 p-2.5 rounded-lg flex justify-between items-center";
+            item.innerHTML = `<div><strong class="text-white">${client}</strong> - ${service}</div><div class="text-emerald-400 font-bold">₹${amount}</div>`;
+            list.prepend(item);
+
+            document.getElementById("clientName").value = "";
+            document.getElementById("serviceName").value = "";
+            document.getElementById("amount").value = "";
+            alert("Entry Saved Successfully!");
+        }
+
+        function logout() {
+            localStorage.removeItem("userRole");
+            window.location.href = "index.html";
+        }
+    </script>
+</body>
+</html>

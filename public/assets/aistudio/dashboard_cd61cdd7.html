@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deepika Studio ERP - Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body style="background-color: #0f172a; color: white; font-family: sans-serif; padding: 20px;">
+
+    <!-- Header Section with Logo -->
+    <div class="header-wrapper" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px;">
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <img src="logo.png" alt="Logo" style="height: 50px; border-radius: 8px;">
+            <div>
+                <h1 style="margin: 0; font-size: 22px;">Deepika Studio ERP</h1>
+                <p style="color: #9ca3af; font-size: 12px; margin: 0;">Business Dashboard</p>
+            </div>
+        </div>
+        <div style="display: flex; gap: 10px;">
+            <a href="settings.html" style="background: #e2e8f0; color: #0f172a; padding: 8px 14px; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 12px;">⚙️ Settings</a>
+            <button onclick="logout()" style="background: #ef4444; color: white; border: none; padding: 8px 14px; border-radius: 6px; font-weight: 600; font-size: 12px; cursor: pointer;">Logout</button>
+        </div>
+    </div>
+
+    <!-- Metrics Grid -->
+    <div class="metrics-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px;">
+        <div class="metric-box" style="background: #111827; border: 1px solid #1e293b; padding: 14px; border-radius: 10px;">
+            <label style="font-size: 11px; color: #9ca3af; text-transform: uppercase;">Total Revenue</label>
+            <span id="totalRevenue" style="font-size: 20px; font-weight: 700; display: block;">₹0</span>
+        </div>
+        <div class="metric-box" style="background: #111827; border: 1px solid #1e293b; padding: 14px; border-radius: 10px;">
+            <label style="font-size: 11px; color: #9ca3af; text-transform: uppercase;">Total Received</label>
+            <span id="totalReceived" style="font-size: 20px; font-weight: 700; display: block;">₹0</span>
+        </div>
+        <div class="metric-box" style="background: #111827; border: 1px solid #1e293b; padding: 14px; border-radius: 10px; border-left: 3px solid #10b981;">
+            <label style="font-size: 11px; color: #10b981; text-transform: uppercase;">Net Profit</label>
+            <span id="netProfit" style="font-size: 20px; font-weight: 700; color: #10b981; display: block;">₹0</span>
+        </div>
+        <div class="metric-box" style="background: #111827; border: 1px solid #f59e0b; padding: 14px; border-radius: 10px;">
+            <label style="font-size: 11px; color: #f59e0b; text-transform: uppercase;">Pending</label>
+            <span id="totalPending" style="font-size: 20px; font-weight: 700; color: #f59e0b; display: block;">₹0</span>
+        </div>
+        <div class="metric-box" style="background: #111827; border: 1px solid #1e293b; padding: 14px; border-radius: 10px;">
+            <label style="font-size: 11px; color: #9ca3af; text-transform: uppercase;">Today's Booking</label>
+            <span id="todayBooking" style="font-size: 20px; font-weight: 700; display: block;">0</span>
+        </div>
+        <div class="metric-box" style="background: #111827; border: 1px solid #1e293b; padding: 14px; border-radius: 10px;">
+            <label style="font-size: 11px; color: #9ca3af; text-transform: uppercase;">Total Customers</label>
+            <span id="customerCount" style="font-size: 20px; font-weight: 700; display: block;">0</span>
+        </div>
+    </div>
+
+    <!-- Monthly Profit & Expenses -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 16px;">
+        <div class="card" style="background: #111827; border: 1px solid #1e293b; padding: 16px; border-radius: 12px;">
+            <h2 style="font-size: 13px; color: #f59e0b; text-transform: uppercase;">Monthly Profit</h2>
+            <h3 id="monthlyProfitDisplay" style="font-size: 32px; color: #10b981;">₹0</h3>
+        </div>
+        <div class="card" style="background: #111827; border: 1px solid #1e293b; padding: 16px; border-radius: 12px;" id="expenseDistributionDisplay">
+            <h2 style="font-size: 13px; color: #f59e0b; text-transform: uppercase;">Expense Distribution</h2>
+            <h3 style="font-size: 32px; color: #ef4444;">₹0</h3>
+        </div>
+        <div class="card" style="background: #111827; border: 1px solid #1e293b; padding: 16px; border-radius: 12px;">
+            <h2 style="font-size: 13px; color: #f59e0b; text-transform: uppercase;">Pending Customers</h2>
+            <table style="width: 100%; border-collapse: collapse; margin-top: 10px;">
+                <tbody id="pendingRows"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Navigation Panels -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;">
+        <a href="bookings.html" class="panel" style="background: #111827; border: 1px solid #1e293b; color: white; text-decoration: none; padding: 14px; border-radius: 10px; text-align: center;">🗓️ Booking</a>
+        <a href="customers.html" class="panel" style="background: #111827; border: 1px solid #1e293b; color: white; text-decoration: none; padding: 14px; border-radius: 10px; text-align: center;">👥 Customers</a>
+        <a href="expenses.html" class="panel" style="background: #111827; border: 1px solid #1e293b; color: white; text-decoration: none; padding: 14px; border-radius: 10px; text-align: center;">💰 Expenses</a>
+        <a href="monthly-report.html" class="panel" style="background: #111827; border: 1px solid #1e293b; color: white; text-decoration: none; padding: 14px; border-radius: 10px; text-align: center;">📊 Reports</a>
+        <a href="profiles.html" class="panel" style="background: #111827; border: 1px solid #1e293b; color: white; text-decoration: none; padding: 14px; border-radius: 10px; text-align: center;">🧑‍🎤 Profiles</a>
+        <a href="employee.html" class="panel" style="background: #111827; border: 1px solid #1e293b; color: white; text-decoration: none; padding: 14px; border-radius: 10px; text-align: center;">🧳 Employee</a>
+        <a href="invoice.html" class="panel" style="background: #111827; border: 1px solid #1e293b; color: white; text-decoration: none; padding: 14px; border-radius: 10px; text-align: center;">🧾 Invoice</a>
+        <a href="backup.html" class="panel" style="background: #111827; border: 1px solid #1e293b; color: white; text-decoration: none; padding: 14px; border-radius: 10px; text-align: center;">💾 Backup Center</a>
+        <!-- Naya Notification Button -->
+        <a href="notifications.html" class="panel" style="background: #111827; border: 1px solid #3b82f6; color: #3b82f6; text-decoration: none; padding: 14px; border-radius: 10px; text-align: center; font-weight: 600;">🔔 Notifications</a>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script>
+        function logout() { window.location.href = "index.html"; }
+    </script>
+</body>
+</html>

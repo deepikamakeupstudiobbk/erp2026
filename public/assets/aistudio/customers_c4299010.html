@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Customers - Deepika Studio ERP</title>
+    <style>
+        body { background: #050a14; color: #fff; font-family: sans-serif; padding: 20px; }
+        .header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+        .logo-box { display: flex; align-items: center; gap: 15px; }
+        /* Logo size aur alignment fix ki gayi hai */
+        .logo { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; border: 2px solid #FFD700; }
+        .card { background: #0b1120; padding: 20px; border-radius: 12px; border: 1px solid #1e293b; margin-bottom: 20px; }
+        .form-box { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+        input, select { padding: 10px; border-radius: 5px; border: 1px solid #1e293b; background: #050a14; color: #fff; }
+        button { background: #FFD700; border: none; padding: 10px; cursor: pointer; font-weight: bold; border-radius: 5px; color: #000; transition: 0.3s; }
+        button:hover { background: #e6c200; }
+        .table-container { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; background: #0b1120; min-width: 1000px; }
+        th { background: #FFD700; color: #000; padding: 12px; font-size: 13px; text-transform: uppercase; }
+        td { padding: 10px; border-bottom: 1px solid #1e293b; text-align: center; font-size: 13px; }
+        tbody input { width: 80px; background: transparent; border: none; color: #fff; text-align: center; border-bottom: 1px solid #334155; }
+        .action-select { background: #050a14; color: #FFD700; border: 1px solid #FFD700; padding: 5px; cursor: pointer; border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="logo-box">
+            <!-- Ensure ki aapke folder mein logo.png file maujood hai -->
+            <img src="logo.png" alt="Logo" class="logo">
+            <h1>Daily Customers</h1>
+        </div>
+        <a href="dashboard.html" style="color:#FFD700; text-decoration:none; font-weight: bold;">← Back</a>
+    </div>
+
+    <div class="card">
+        <div class="form-box">
+            <input type="date" id="date">
+            <input type="text" id="client" placeholder="Client Name">
+            <input type="number" id="mobile" placeholder="Mobile">
+            <input type="text" id="service" placeholder="Service">
+            <select id="staff">
+                <option>Staff 1</option>
+                <option>Staff 2</option>
+            </select>
+            <input type="number" id="total" placeholder="Total Amount">
+            <input type="number" id="paid" placeholder="Paid Amount">
+            <button onclick="saveCustomer()">SAVE CUSTOMER</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th><th>Client</th><th>Mobile</th><th>Service</th><th>Staff</th>
+                        <th>Total</th><th>Paid</th><th>S1 Dt</th><th>S1 Amt</th>
+                        <th>S2 Dt</th><th>S2 Amt</th><th>Pending</th><th>Status</th><th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="rows">
+                    <!-- Data yahan se load hoga -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('date').valueAsDate = new Date();
+    </script>
+    <script src="js/config.js"></script>
+    <script src="js/customers.js"></script>
+</body>
+</html>

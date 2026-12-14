@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expenses - Deepika Studio ERP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #090d16 0%, #0f172a 50%, #1e1b4b 100%);
+        }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        /* Custom slick scrollbars for tables inside containers */
+        .custom-scroll::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 99px;
+        }
+    </style>
+</head>
+<body class="text-slate-200 h-screen w-screen overflow-hidden p-3 md:p-4 box-border flex flex-col justify-between gap-3 relative">
+
+    <div class="absolute top-0 right-1/4 w-72 h-72 bg-rose-500/5 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 left-10 w-72 h-72 bg-indigo-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+    <header class="glass-card px-5 py-2.5 rounded-xl flex justify-between items-center shadow-md shrink-0">
+        <div>
+            <h1 class="text-lg font-bold text-white tracking-tight bg-gradient-to-r from-rose-400 to-amber-400 bg-clip-text text-transparent flex items-center gap-2">
+                <i class="fa-solid fa-wallet text-rose-400 text-base"></i> Expense Command Center
+            </h1>
+            <p class="text-[9px] text-slate-400 uppercase tracking-widest font-semibold opacity-70">Outflow Architecture</p>
+        </div>
+        <a href="dashboard.html" class="px-3 py-1.5 bg-slate-800/80 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-lg transition border border-slate-700/60 shadow-sm flex items-center gap-1.5">
+            <i class="fa-solid fa-arrow-left text-[10px] text-slate-400"></i> Dashboard
+        </a>
+    </header>
+
+    <section class="grid grid-cols-3 gap-3 shrink-0">
+        <div class="glass-card px-4 py-2.5 rounded-xl shadow-sm border-l-2 border-l-indigo-500">
+            <div class="text-[9px] font-bold text-slate-400 uppercase tracking-wider">Payroll Distributed</div>
+            <div id="salaryValue" class="text-base font-bold text-white mt-0.5 tracking-tight">₹0</div>
+        </div>
+        <div class="glass-card px-4 py-2.5 rounded-xl shadow-sm border-l-2 border-l-amber-500">
+            <div class="text-[9px] font-bold text-slate-400 uppercase tracking-wider">Material Procurement</div>
+            <div id="purchaseValue" class="text-base font-bold text-white mt-0.5 tracking-tight">₹0</div>
+        </div>
+        <div class="glass-card px-4 py-2.5 rounded-xl shadow-sm bg-gradient-to-br from-rose-950/20 to-slate-900/20 border-l-2 border-l-rose-500">
+            <div class="text-[9px] font-bold text-slate-400 uppercase tracking-wider">Grand Total Accumulation</div>
+            <div id="grandValue" class="text-base font-bold text-rose-400 mt-0.5 tracking-tight">₹0</div>
+        </div>
+    </section>
+
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-3 flex-1 min-h-0">
+        
+        <div class="lg:col-span-5 flex flex-col gap-3 min-h-0">
+            
+            <div class="glass-card p-3.5 rounded-xl flex flex-col min-h-0 justify-between gap-2 shadow-sm">
+                <div class="flex items-center justify-between border-b border-slate-800/60 pb-1.5 shrink-0">
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+                        <i class="fa-solid fa-user-tie text-indigo-400"></i> Staff Salary Log
+                    </h2>
+                    <button type="button" onclick="addSalary()" class="h-6 w-6 rounded bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm flex items-center justify-center transition active:scale-95">
+                        +
+                    </button>
+                </div>
+                
+                <div class="grid grid-cols-3 gap-2 shrink-0">
+                    <input id="sDate" type="date" class="bg-slate-950/40 border border-slate-800 focus:border-indigo-500 text-[11px] text-white rounded p-1.5 outline-none transition">
+                    <input id="sMonth" type="text" placeholder="Month" class="bg-slate-950/40 border border-slate-800 focus:border-indigo-500 text-[11px] text-white rounded p-1.5 outline-none transition placeholder-slate-600">
+                    <input id="sStaff" type="text" placeholder="Staff Name" class="bg-slate-950/40 border border-slate-800 focus:border-indigo-500 text-[11px] text-white rounded p-1.5 outline-none transition placeholder-slate-600">
+                    <input id="sAmount" type="number" placeholder="Amount (₹)" class="bg-slate-950/40 border border-slate-800 focus:border-indigo-500 text-[11px] text-white rounded p-1.5 outline-none transition placeholder-slate-600">
+                    <input id="sMode" type="text" placeholder="Cash / UPI" class="bg-slate-950/40 border border-slate-800 focus:border-indigo-500 text-[11px] text-white rounded p-1.5 outline-none transition placeholder-slate-600">
+                    <input id="sNotes" type="text" placeholder="Notes Summary" class="bg-slate-950/40 border border-slate-800 focus:border-indigo-500 text-[11px] text-white rounded p-1.5 outline-none transition placeholder-slate-600">
+                </div>
+
+                <div id="salaryList" class="custom-scroll max-h-[60px] overflow-y-auto text-[10px] text-slate-400 border-t border-slate-800/40 pt-1">
+                    </div>
+            </div>
+
+            <div class="glass-card p-3.5 rounded-xl flex flex-col min-h-0 justify-between gap-2 shadow-sm">
+                <div class="flex items-center justify-between border-b border-slate-800/60 pb-1.5 shrink-0">
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+                        <i class="fa-solid fa-basket-shopping text-amber-400"></i> Material Procurement
+                    </h2>
+                    <button type="button" onclick="addPurchase()" class="h-6 w-6 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm flex items-center justify-center transition active:scale-95">
+                        +
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2 shrink-0">
+                    <input id="pDate" type="date" class="bg-slate-950/40 border border-slate-800 focus:border-amber-500 text-[11px] text-white rounded p-1.5 outline-none transition">
+                    <input id="pItem" type="text" placeholder="Item Name" class="bg-slate-950/40 border border-slate-800 focus:border-amber-500 text-[11px] text-white rounded p-1.5 outline-none transition placeholder-slate-600">
+                    <input id="pCost" type="number" placeholder="Cost (₹)" class="bg-slate-950/40 border border-slate-800 focus:border-amber-500 text-[11px] text-white rounded p-1.5 outline-none transition placeholder-slate-600">
+                    <input id="pSupplier" type="text" placeholder="Supplier Vendor" class="bg-slate-950/40 border border-slate-800 focus:border-amber-500 text-[11px] text-white rounded p-1.5 outline-none transition placeholder-slate-600">
+                    <input id="pQty" type="text" placeholder="Qty Count" class="bg-slate-950/40 border border-slate-800 focus:border-amber-500 text-[11px] text-white rounded p-1.5 outline-none transition placeholder-slate-600">
+                    <input id="pNotes" type="text" placeholder="Procure Notes" class="bg-slate-950/40 border border-slate-800 focus:border-amber-500 text-[11px] text-white rounded p-1.5 outline-none transition placeholder-slate-600">
+                </div>
+
+                <div id="purchaseList" class="custom-scroll max-h-[60px] overflow-y-auto text-[10px] text-slate-400 border-t border-slate-800/40 pt-1">
+                    </div>
+            </div>
+        </div>
+
+        <div class="lg:col-span-7 glass-card p-4 rounded-xl flex flex-col min-h-0 shadow-md">
+            <div class="flex items-center justify-between gap-3 border-b border-slate-800/60 pb-2 shrink-0">
+                <h2 class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+                    <i class="fa-solid fa-clock-rotate-left text-rose-400"></i> Registry Log History
+                </h2>
+                <div class="relative w-48 sm:w-64">
+                    <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-2 text-slate-600 text-[10px]"></i>
+                    <input id="search" placeholder="Filter parameters..." class="w-full bg-slate-950/60 border border-slate-800 focus:border-rose-500 text-[11px] text-white rounded-md pl-7 pr-2 py-1 outline-none transition placeholder-slate-600">
+                </div>
+            </div>
+
+            <div id="historyList" class="flex-1 min-h-0 overflow-y-auto custom-scroll mt-2 text-xs">
+                </div>
+        </div>
+    </main>
+
+    <footer class="glass-card px-4 py-2 rounded-xl flex flex-row justify-between items-center gap-4 shrink-0 shadow-lg bg-gradient-to-r from-slate-900/40 to-slate-950/40">
+        <div class="flex items-center gap-2">
+            <i class="fa-solid fa-square-poll-vertical text-sky-400 text-xs"></i>
+            <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Report Analytics:</span>
+            <span id="monthReport" class="text-xs font-semibold text-slate-200">No active operational log rows compute.</span>
+        </div>
+        <button class="px-3 py-1 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-[11px] font-bold rounded transition shadow-sm flex items-center gap-1.5 whitespace-nowrap" onclick="downloadCSV()">
+            <i class="fa-solid fa-file-excel"></i> Export (.CSV)
+        </button>
+    </footer>
+
+    <script src="js/expenses.js"></script>
+</body>
+</html>

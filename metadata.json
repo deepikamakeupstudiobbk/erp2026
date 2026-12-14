@@ -1,0 +1,6 @@
+{
+  "name": "Deepika Studio ERP",
+  "description": "Enterprise studio management, bookings, customer ledger, expenses, invoicing, and analytics ERP for Deepika Sharma Makeup Studio & Academy.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

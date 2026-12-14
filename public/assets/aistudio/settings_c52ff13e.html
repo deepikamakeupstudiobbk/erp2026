@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERP Settings - Deepika Sharma ERP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: linear-gradient(135deg, #090d16 0%, #0f172a 50%, #1e1b4b 100%); }
+        .glass-card { background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.05); }
+    </style>
+</head>
+<body class="text-slate-200 h-screen w-screen overflow-hidden p-3 md:p-4 flex flex-col gap-3 box-border relative">
+
+    <div class="absolute top-0 right-1/4 w-80 h-80 bg-amber-500/5 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 left-10 w-80 h-80 bg-indigo-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+    <!-- HEADER WITH LOGO -->
+    <header class="glass-card px-4 py-2 rounded-2xl flex justify-between items-center shadow-lg shrink-0 z-10">
+        <div class="flex items-center gap-3">
+            <div class="h-12 w-12 rounded-xl bg-[#141210] flex items-center justify-center p-0.5 shadow-md border border-amber-500/30 shrink-0 overflow-hidden">
+                <img src="./logo.png" alt="Logo" class="h-full w-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="hidden h-full w-full items-center justify-center bg-amber-500/10 text-amber-400 font-bold text-sm">DS</div>
+            </div>
+            <div>
+                <h1 class="text-base font-bold text-white tracking-tight bg-gradient-to-r from-amber-400 to-orange-400 bg-clip-text text-transparent leading-none">Deepika Sharma</h1>
+                <p class="text-[9px] text-slate-400 uppercase tracking-widest font-semibold opacity-70 mt-1">Makeup Studio & Academy</p>
+            </div>
+        </div>
+        <a href="dashboard.html" class="px-3 py-1.5 bg-slate-800/80 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-lg transition border border-slate-700/60 shadow-sm"><i class="fa-solid fa-house mr-1.5"></i>Dashboard</a>
+    </header>
+
+    <!-- MAIN INTERFACE -->
+    <main class="w-full flex-1 min-h-0 z-10 grid grid-cols-1 lg:grid-cols-3 gap-3">
+        
+        <!-- COLUMN 1: STUDIO CONFIGURATION -->
+        <div class="glass-card p-4 rounded-xl flex flex-col justify-between shadow-md">
+            <div class="space-y-3">
+                <div class="border-b border-slate-800/60 pb-2 flex justify-between items-center">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-2"><i class="fa-solid fa-shop"></i> Studio Configuration</h3>
+                    <i class="fa-solid fa-sliders text-slate-500 text-xs"></i>
+                </div>
+                <div class="space-y-2 text-xs">
+                    <input id="studioName" placeholder="Studio Name" class="w-full bg-slate-900/60 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-amber-500">
+                    <input id="ownerName" placeholder="Owner Name" class="w-full bg-slate-900/60 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-amber-500">
+                    <input id="mobile" placeholder="Mobile Number" class="w-full bg-slate-900/60 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-amber-500">
+                    <input id="address" placeholder="Address" class="w-full bg-slate-900/60 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-amber-500">
+                    <div class="grid grid-cols-2 gap-2">
+                        <input id="tax" type="number" placeholder="Tax %" class="w-full bg-slate-900/60 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-amber-500">
+                        <select id="currency" class="w-full bg-slate-900/60 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-amber-500">
+                            <option value="₹">₹ INR</option>
+                            <option value="$">$ USD</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="flex flex-col gap-2 pt-1 text-xs text-slate-300">
+                    <label class="flex items-center gap-2 cursor-pointer select-none"><input type="checkbox" id="dark" class="rounded accent-amber-500 bg-slate-900 border-slate-800 h-4 w-4"> Dark Mode</label>
+                    <label class="flex items-center gap-2 cursor-pointer select-none"><input type="checkbox" id="backup" class="rounded accent-amber-500 bg-slate-900 border-slate-800 h-4 w-4"> Auto Backup</label>
+                    <label class="flex items-center gap-2 cursor-pointer select-none"><input type="checkbox" id="employee" class="rounded accent-amber-500 bg-slate-900 border-slate-800 h-4 w-4"> Employee Access</label>
+                </div>
+            </div>
+            <div class="flex gap-2 pt-2 border-t border-slate-800/40">
+                <button onclick="saveSettings()" class="flex-1 py-2 bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-bold text-xs rounded-lg transition shadow-md hover:from-amber-400 hover:to-orange-400">Save Settings</button>
+                <button onclick="resetERP()" class="px-3 py-2 bg-slate-800/80 hover:bg-rose-950/40 hover:text-rose-400 border border-slate-700/60 font-semibold text-xs rounded-lg transition">Reset</button>
+            </div>
+        </div>
+
+        <!-- COLUMN 2: ACCOUNT SECURITY (ADMIN) -->
+        <div class="glass-card p-4 rounded-xl flex flex-col justify-between shadow-md">
+            <div class="space-y-3">
+                <div class="border-b border-slate-800/60 pb-2 flex justify-between items-center">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400 flex items-center gap-2"><i class="fa-solid fa-shield-halved"></i> Admin Gatekeeper</h3>
+                    <i class="fa-solid fa-lock text-slate-500 text-xs"></i>
+                </div>
+                <div class="space-y-2 text-xs">
+                    <!-- IDs matched cleanly for JS hookup -->
+                    <input id="newLoginUser" placeholder="New Admin User ID" class="w-full bg-slate-900/60 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-indigo-500">
+                    <input type="password" id="newLoginPass" placeholder="New Admin Password" class="w-full bg-slate-900/60 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-indigo-500">
+                </div>
+                <p class="text-[10px] text-slate-500 leading-relaxed">Admin parameters controls data sync operations, system overrides and database purges.</p>
+            </div>
+            <button onclick="changeLogin()" class="w-full py-2 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs rounded-lg transition shadow-md mt-auto">Update Login</button>
+        </div>
+
+        <!-- COLUMN 3: EMPLOYEE LOGIN -->
+        <div class="glass-card p-4 rounded-xl flex flex-col justify-between shadow-md">
+            <div class="space-y-3">
+                <div class="border-b border-slate-800/60 pb-2 flex justify-between items-center">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-2"><i class="fa-solid fa-user-lock"></i> Staff Access</h3>
+                    <i class="fa-solid fa-users text-slate-500 text-xs"></i>
+                </div>
+                <div class="space-y-2 text-xs">
+                    <!-- IDs matched cleanly for JS hookup -->
+                    <input id="empUser" placeholder="Employee User ID" class="w-full bg-slate-900/60 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-emerald-500">
+                    <input type="password" id="empPass" placeholder="Employee Password" class="w-full bg-slate-900/60 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-emerald-500">
+                </div>
+                <p class="text-[10px] text-slate-500 leading-relaxed">Staff restricted accounts can perform booking alterations and expense tracking entries only.</p>
+            </div>
+            <button onclick="changeEmployee()" class="w-full py-2 bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-bold text-xs rounded-lg transition shadow-md mt-auto">Update Employee</button>
+        </div>
+
+    </main>
+
+    <script src="js/settings.js"></script>
+</body>
+</html>

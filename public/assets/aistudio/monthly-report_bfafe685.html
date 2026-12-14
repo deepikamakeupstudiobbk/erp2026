@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monthly Report - Deepika Sharma ERP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: linear-gradient(135deg, #090d16 0%, #0f172a 50%, #1e1b4b 100%); }
+        .glass-card { background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.05); }
+    </style>
+</head>
+<body class="text-slate-200 h-screen w-screen overflow-hidden p-3 md:p-4 flex flex-col gap-3 box-border">
+
+    <!-- HEADER -->
+    <header class="glass-card px-4 py-2 rounded-2xl flex justify-between items-center shadow-lg shrink-0">
+        <div class="flex items-center gap-3">
+            <div class="h-12 w-12 rounded-xl bg-[#141210] flex items-center justify-center p-0.5 shadow-md border border-amber-500/30 shrink-0 overflow-hidden">
+                <img src="./logo.png" alt="Logo" class="h-full w-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="hidden h-full w-full items-center justify-center bg-amber-500/10 text-amber-400 font-bold text-sm">DS</div>
+            </div>
+            <div>
+                <h1 class="text-base font-bold text-white tracking-tight bg-gradient-to-r from-amber-400 to-orange-400 bg-clip-text text-transparent leading-none">Deepika Sharma</h1>
+                <p class="text-[9px] text-slate-400 uppercase tracking-widest font-semibold opacity-70 mt-1">Monthly Analytics</p>
+            </div>
+        </div>
+        <a href="dashboard.html" class="px-3 py-1.5 bg-slate-800/80 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-lg transition border border-slate-700/60 shadow-sm"><i class="fa-solid fa-house mr-1.5"></i>Dashboard</a>
+    </header>
+
+    <!-- FILTERS -->
+    <section class="glass-card p-3 rounded-xl flex gap-2 shrink-0">
+        <select id="month" class="bg-slate-900/60 border border-slate-800 text-[11px] rounded-lg px-2 py-1.5 text-white flex-1 focus:outline-none"><option>All Months</option></select>
+        <select id="staff" class="bg-slate-900/60 border border-slate-800 text-[11px] rounded-lg px-2 py-1.5 text-white flex-1 focus:outline-none"><option>All Staff</option></select>
+        <select id="service" class="bg-slate-900/60 border border-slate-800 text-[11px] rounded-lg px-2 py-1.5 text-white flex-1 focus:outline-none"><option>All Services</option></select>
+        <button onclick="loadReport()" class="px-4 py-1.5 bg-amber-600 hover:bg-amber-500 text-slate-950 font-bold text-[11px] rounded-lg transition">Generate</button>
+    </section>
+
+    <!-- SUMMARY CARDS -->
+    <section class="grid grid-cols-3 md:grid-cols-6 gap-2 shrink-0">
+        <div class="glass-card p-2 rounded-lg text-center"><h3 class="text-[9px] text-slate-400 uppercase">Revenue</h3><div id="rev" class="text-sm font-bold text-sky-400">₹0</div></div>
+        <div class="glass-card p-2 rounded-lg text-center"><h3 class="text-[9px] text-slate-400 uppercase">Received</h3><div id="rec" class="text-sm font-bold text-emerald-400">₹0</div></div>
+        <div class="glass-card p-2 rounded-lg text-center"><h3 class="text-[9px] text-slate-400 uppercase">Expense</h3><div id="exp" class="text-sm font-bold text-rose-400">₹0</div></div>
+        <div class="glass-card p-2 rounded-lg text-center"><h3 class="text-[9px] text-slate-400 uppercase">Profit</h3><div id="profit" class="text-sm font-bold text-amber-400">₹0</div></div>
+        <div class="glass-card p-2 rounded-lg text-center"><h3 class="text-[9px] text-slate-400 uppercase">Pending</h3><div id="pending" class="text-sm font-bold text-orange-400">₹0</div></div>
+        <div class="glass-card p-2 rounded-lg text-center"><h3 class="text-[9px] text-slate-400 uppercase">Clients</h3><div id="count" class="text-sm font-bold text-white">0</div></div>
+    </section>
+
+    <!-- DATA TABLE (SCROLLABLE) -->
+    <main class="flex-1 glass-card rounded-xl overflow-hidden flex flex-col min-h-0">
+        <div class="flex-1 overflow-auto">
+            <table class="w-full text-left text-[11px]">
+                <thead class="bg-slate-900/80 text-slate-400 sticky top-0 uppercase">
+                    <tr>
+                        <th class="px-3 py-2">Date</th><th class="px-3 py-2">Customer</th><th class="px-3 py-2">Service</th><th class="px-3 py-2">Staff</th><th class="px-3 py-2">Total</th><th class="px-3 py-2">Paid</th><th class="px-3 py-2">Pending</th>
+                    </tr>
+                </thead>
+                <tbody id="rows" class="divide-y divide-slate-800/30 text-slate-300">
+                    <!-- Data will be loaded via JS -->
+                </tbody>
+            </table>
+        </div>
+        <!-- ACTIONS -->
+        <div class="p-2 border-t border-slate-800 flex gap-2 shrink-0 bg-slate-950/20">
+            <button onclick="window.print()" class="flex-1 py-1.5 bg-slate-800 hover:bg-slate-700 rounded-lg text-[11px] font-bold">Print Report</button>
+            <button onclick="exportJSON()" class="flex-1 py-1.5 bg-indigo-600 hover:bg-indigo-500 rounded-lg text-[11px] font-bold text-white">Export Data</button>
+        </div>
+    </main>
+
+    <script src="js/monthly-report.js"></script>
+</body>
+</html>

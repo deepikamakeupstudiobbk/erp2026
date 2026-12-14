@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Panel - Deepika Studio ERP</title>
+    <style>
+        body { background: #050a14; color: #fff; font-family: sans-serif; padding: 15px; margin: 0; }
+        .header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px; }
+        .logo-box { display: flex; align-items: center; gap: 15px; }
+        .logo { width: 45px; height: 45px; border-radius: 50%; object-fit: cover; border: 2px solid #FFD700; }
+        .card { background: #0b1120; padding: 15px; border-radius: 12px; border: 1px solid #1e293b; margin-bottom: 15px; }
+        .form-box { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+        input, select { padding: 8px; border-radius: 5px; border: 1px solid #1e293b; background: #050a14; color: #fff; width: 100%; box-sizing: border-box; font-size: 12px; }
+        button { background: #FFD700; border: none; padding: 10px; cursor: pointer; font-weight: bold; border-radius: 5px; color: #000; transition: 0.3s; grid-column: span 4; font-size: 13px; }
+        button:hover { background: #e6c200; }
+        .table-container { width: 100%; overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; background: #0b1120; font-size: 11px; }
+        th { background: #FFD700; color: #000; padding: 8px 4px; text-transform: uppercase; text-align: center; white-space: nowrap; }
+        td { padding: 6px 4px; border-bottom: 1px solid #1e293b; text-align: center; white-space: nowrap; }
+        tbody input { width: 95px; background: transparent; border: none; color: #fff; text-align: center; border-bottom: 1px solid #334155; padding: 3px; font-size: 11px; }
+        .action-select { background: #050a14; color: #FFD700; border: 1px solid #FFD700; padding: 3px; cursor: pointer; border-radius: 4px; font-size: 11px; }
+        .logout-btn { background: #ef4444; color: #fff; padding: 6px 14px; text-decoration: none; font-weight: bold; font-size: 12px; border-radius: 6px; transition: 0.3s; display: inline-flex; align-items: center; gap: 5px; }
+        .logout-btn:hover { background: #dc2626; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="logo-box">
+            <img src="logo.png" alt="Logo" class="logo">
+            <h2 style="margin:0;">Employee Panel ERP</h2>
+        </div>
+        <!-- Logout Button Added Here -->
+        <a href="index.html" onclick="localStorage.removeItem('userRole');" class="logout-btn">Logout</a>
+    </div>
+
+    <div class="card">
+        <div class="form-box">
+            <input type="date" id="date">
+            <input type="text" id="client" placeholder="Client Name">
+            <input type="number" id="mobile" placeholder="Mobile">
+            <input type="text" id="service" placeholder="Service">
+            <select id="staff">
+                <option value="Staff 1">Staff 1</option>
+                <option value="Staff 2">Staff 2</option>
+                <option value="na">na</option>
+            </select>
+            <input type="number" id="total" placeholder="Total Amount">
+            <input type="number" id="paid" placeholder="Paid Amount">
+            <button onclick="saveEntry()">SAVE CUSTOMER</button>
+        </div>
+    </div>
+
+    <div class="card" style="margin-bottom: 0;">
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th><th>Client</th><th>Mobile</th><th>Service</th><th>Staff</th>
+                        <th>Total</th><th>Paid</th><th>S1 Dt</th><th>S1 Amt</th>
+                        <th>S2 Dt</th><th>S2 Amt</th><th>Pending</th><th>Status</th><th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="rows">
+                    <tr><td colspan="14">Loading data...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbys9QmsCv2d94PMC2V-dMKR5I1kKsnfdztVXCxcX41b5yD4l_AZrc0zxLwlv72GwPet/exec";
+        document.getElementById('date').valueAsDate = new Date();
+
+        // Data Load karne ka code (Nayi entry sabse upar dikhegi - .reverse() ke sath)
+        fetch(SCRIPT_URL)
+        .then(r => r.json())
+        .then(resData => {
+            let dataRows = resData["Daily Customer"];
+            let html = "";
+            if(dataRows && dataRows.length > 1) {
+                let validRows = dataRows.slice(1).filter(row => row[1]);
+                validRows.reverse(); // Latest entry ko sabse upar lane ke liye
+
+                validRows.forEach((row, index) => {
+                    let rowId = row[0] || "";
+                    let s1Date = row[8] ? row[8].toString().substring(0, 10) : '';
+                    let s1Amt = row[9] || '';
+                    let s2Date = row[10] ? row[10].toString().substring(0, 10) : '';
+                    let s2Amt = row[11] || '';
+                    let pending = row[12] || '';
+                    let status = row[13] || 'PENDING';
+
+                    html += `<tr>
+                        <td>${row[1] ? row[1].toString().substring(0, 10) : ''}</td>
+                        <td>${row[2]||''}</td>
+                        <td>${row[3]||''}</td>
+                        <td>${row[4]||''}</td>
+                        <td>${row[5]||''}</td>
+                        <td>${row[6]||''}</td>
+                        <td>${row[7]||''}</td>
+                        <td><input type="date" value="${s1Date}" id="s1dt_${index}"></td>
+                        <td><input type="number" value="${s1Amt}" id="s1amt_${index}"></td>
+                        <td><input type="date" value="${s2Date}" id="s2dt_${index}"></td>
+                        <td><input type="number" value="${s2Amt}" id="s2amt_${index}"></td>
+                        <td>${pending}</td>
+                        <td>${status}</td>
+                        <td>
+                            <select class="action-select" id="action_${index}">
+                                <option value="">Select</option>
+                                <option value="Update">Update</option>
+                            </select>
+                        </td>
+                    </tr>`;
+                });
+            }
+            document.getElementById('rows').innerHTML = html || "<tr><td colspan='14'>No Data Found</td></tr>";
+        })
+        .catch(err => console.error("Error:", err));
+
+        // Nayi entry save karne ka code
+        function saveEntry() {
+            let t = document.getElementById("total").value || 0;
+            let p = document.getElementById("paid").value || 0;
+            let pending = Number(t) - Number(p);
+            
+            let payload = {
+                sheetName: "Daily Customer",
+                values: [
+                    "ID_" + Date.now(),
+                    document.getElementById("date").value,
+                    document.getElementById("client").value,
+                    document.getElementById("mobile").value,
+                    document.getElementById("service").value,
+                    document.getElementById("staff").value,
+                    t, p, "", "", "", "", 
+                    pending, 
+                    "PENDING"
+                ]
+            };
+
+            fetch(SCRIPT_URL, {
+                method: "POST", 
+                mode: "no-cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            }).then(() => { 
+                alert("Entry Saved Successfully!"); 
+                location.reload(); 
+            });
+        }
+    </script>
+</body>
+</html>
